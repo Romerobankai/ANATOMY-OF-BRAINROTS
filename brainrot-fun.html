@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Anatomy of Brainrot</title>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font:20px/1.4 'Patrick Hand',cursive;color:#24103f;background:#fff4dc}
+section{padding:40px 16px;text-align:center}
+h1,h2{font-family:'Gochi Hand',cursive;line-height:1;margin:0 0 12px}
+h1{font-size:clamp(3rem,14vw,8rem);transform:rotate(-3deg)} h2{font-size:2.6rem}
+#hero{background:#6b21d9;color:#fff4dc} #lab{background:#c8ff3d} #sim{background:#24103f;color:#fff4dc}
+#mut{background:#ff8a1f} #evo{background:#ff5fb0} #end{background:#fff4dc}
+.box,button,select,input[type=text]{font:inherit;color:#24103f;background:#fff4dc;border:3px solid #24103f;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:8px 16px;margin:6px;box-shadow:4px 4px 0 #24103f}
+button{cursor:pointer} button:hover{transform:rotate(-2deg)} :focus-visible{outline:4px dashed #ff5fb0}
+label{display:block;margin:8px} input[type=range]{width:min(320px,80vw)}
+canvas{width:min(600px,100%);background:#fff4dc;border-radius:20px}
+.creature{width:220px;max-width:80vw;margin:10px auto;display:block;cursor:pointer;overflow:visible}
+.creature:active{transform:scale(1.2,.7)} #heroArt .creature{width:340px}
+.sticker{position:absolute;font-size:3rem;animation:bob 3s ease-in-out infinite alternate}
+#hero{position:relative;overflow:hidden;background:radial-gradient(circle at 20% 20%,#ff5fb0,transparent 40%),#6b21d9!important}
+#studio{background:#c8ff3d} .diagram{width:min(640px,100%);font-size:22px}
+@media(prefers-reduced-motion:reduce){.sticker{animation:none}}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.bob{animation:bob 2s ease-in-out infinite alternate} @keyframes bob{to{transform:translateY(-12px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.bob{animation:none}button:hover{transform:none}}
+body{overflow-x:hidden;padding-bottom:80px} summary{cursor:pointer;font:28px 'Gochi Hand',cursive}
+details{display:inline-block;vertical-align:top;max-width:420px}
+.pick{width:110px;padding:6px;font-family:'Gochi Hand',cursive} .pick svg{display:block;width:100%;height:70px}
+.swatch{width:44px;height:44px;border-radius:50%}
+.stage{height:190px;perspective:900px;overflow:hidden} #ring{position:relative;width:130px;margin:20px auto;height:150px;transform-style:preserve-3d;animation:spin 18s linear infinite}
+#ring>div{position:absolute;inset:0} #ring .creature{width:130px}
+@keyframes spin{from{transform:translateZ(-230px) rotateY(0)}to{transform:translateZ(-230px) rotateY(360deg)}}
+.fly{position:fixed;left:50%;top:50%;width:120px;pointer-events:none;z-index:9} .fly .creature{width:120px}
+nav{position:fixed;bottom:4px;left:0;right:0;text-align:center;z-index:8}
+@media(prefers-reduced-motion:reduce){#ring{animation:none;transform:translateZ(-230px)}}
+body{height:100dvh;overflow:hidden;padding:0}
+main{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}
+main>section{flex:0 0 100%;box-sizing:border-box;height:100%;overflow-y:auto;scroll-snap-align:start;padding-bottom:90px}
+canvas{touch-action:pan-x pan-y} #three{touch-action:pan-y;cursor:grab}
+body{display:flex;flex-direction:column}
+main{flex:1;min-height:0;height:auto}
+nav{position:static;padding:4px 0 calc(8px + env(safe-area-inset-bottom));background:#24103f}
+main>section{padding-bottom:40px}
+#hero{overflow-y:auto!important;overflow-x:hidden;padding-top:16px}
+#hero h1{font-size:clamp(2.2rem,min(11vw,11vh),6rem)}
+#three{height:clamp(150px,32vh,300px)} #three canvas{max-width:100%;width:auto!important;height:100%!important;touch-action:pan-y!important}
+#data{background:#b9a0ff}
+#heroArt .creature{width:auto;height:clamp(150px,32vh,300px)}
+#three canvas{background:none;display:block;margin:0 auto}
+</style></head><body>
+<main><section id="hero"><span class="sticker" style="top:8%;left:6%" aria-hidden="true">🧠</span><span class="sticker" style="top:60%;right:8%" aria-hidden="true">✨</span><span class="sticker" style="bottom:6%;left:12%" aria-hidden="true">🌀</span><h1>The Anatomy of Brainrot</h1><p>Why do the dumbest memes spread the furthest? Make one and find out.</p><button onclick="lab.scrollIntoView()">Enter the goo</button><div id="heroArt" class="bob"></div><div id="three" aria-label="3D creature. Drag to spin it"></div><p>Drag me. I enjoy it.</p></section>
+
+<section><svg class="diagram" viewBox="0 0 640 110" role="img" aria-label="Birth, then sharing, then mutation, then evolution"><rect x="10" y="20" width="125" height="70" rx="30" fill="#c8ff3d" stroke="#24103f" stroke-width="4" transform="rotate(-3 72 55)"/><text x="72" y="63" text-anchor="middle" fill="#24103f">Birth</text><path d="M138 55h30m-10-8l10 8l-10 8" fill="none" stroke="#24103f" stroke-width="4"/><rect x="175" y="20" width="125" height="70" rx="30" fill="#ff8a1f" stroke="#24103f" stroke-width="4" transform="rotate(3 237 55)"/><text x="237" y="63" text-anchor="middle" fill="#24103f">Share</text><path d="M303 55h30m-10-8l10 8l-10 8" fill="none" stroke="#24103f" stroke-width="4"/><rect x="340" y="20" width="125" height="70" rx="30" fill="#ff5fb0" stroke="#24103f" stroke-width="4" transform="rotate(-3 402 55)"/><text x="402" y="63" text-anchor="middle" fill="#24103f">Mutate</text><path d="M468 55h30m-10-8l10 8l-10 8" fill="none" stroke="#24103f" stroke-width="4"/><rect x="505" y="20" width="125" height="70" rx="30" fill="#b9a0ff" stroke="#24103f" stroke-width="4" transform="rotate(3 567 55)"/><text x="567" y="63" text-anchor="middle" fill="#24103f">Evolve</text></svg></section>
+<section id="lab"><h2>The Birth of Brainrot</h2><p>Stitch together a creature. Science has not approved this.</p>
+<label>Name <input type="text" id="name" value="Sir Wobbles" maxlength="30"></label>
+<button id="random">🎲 Random brainrot</button><div id="parts"></div><p>Tap a colour, then tap a part of your creature to paint it.</p><div id="palette"></div><div id="made"></div>
+<label>How catchy is it? Guess 1 to 100 <input type="range" id="guess" min="1" max="100" value="50"> <b id="gv">50</b></label>
+<button id="born">It’s alive!</button><p id="bornOut" aria-live="polite"></p></section>
+
+<section id="sim"><h2>Viral Simulator</h2><p>If each sharer reaches 3 new people: 1, then 3, then 9.</p><svg class="diagram" viewBox="0 0 320 150" role="img" aria-label="One person shares with three, who each share with three" stroke="#c8ff3d" stroke-width="3" fill="#ff5fb0"><path d="M160 20L60 70"/><path d="M60 70L30 130"/><path d="M60 70L60 130"/><path d="M60 70L90 130"/><path d="M160 20L160 70"/><path d="M160 70L130 130"/><path d="M160 70L160 130"/><path d="M160 70L190 130"/><path d="M160 20L260 70"/><path d="M260 70L230 130"/><path d="M260 70L260 130"/><path d="M260 70L290 130"/><circle cx="30" cy="130" r="9"/><circle cx="60" cy="130" r="9"/><circle cx="90" cy="130" r="9"/><circle cx="60" cy="70" r="12"/><circle cx="130" cy="130" r="9"/><circle cx="160" cy="130" r="9"/><circle cx="190" cy="130" r="9"/><circle cx="160" cy="70" r="12"/><circle cx="230" cy="130" r="9"/><circle cx="260" cy="130" r="9"/><circle cx="290" cy="130" r="9"/><circle cx="260" cy="70" r="12"/><circle cx="160" cy="20" r="15"/></svg><p>60 people. Each sharer gets one chance to pass it to each friend.</p>
+<label>Share chance <input type="range" id="p" min="0" max="60" value="20"> <b id="pv"></b></label>
+<label>Average friends <input type="range" id="k" min="1" max="8" value="4"> <b id="kv"></b></label>
+<label>How many people will see it? <input type="range" id="bet" min="1" max="60" value="20"> <b id="bv"></b></label>
+<button id="go">Release it</button><br><canvas id="c1" width="600" height="400" aria-label="Friend network"></canvas><p id="simOut" aria-live="polite"></p></section>
+
+<section id="mut"><h2>Mutation Lab</h2><p>People remember it wrong. Changed copies can be more or less catchy. Uses your sliders above.</p>
+<label>Mutation chance <input type="range" id="m" min="0" max="100" value="40"> <b id="mv"></b></label>
+<button id="mutate">Start the chaos</button><br><canvas id="c2" width="600" height="400" aria-label="Mutating network. Colour shows generation"></canvas><p id="mutOut" aria-live="polite"></p></section>
+
+<section id="evo"><h2>Meme Evolution</h2><div id="tree" class="row">Nothing has evolved yet. Run the Mutation Lab.</div></section>
+
+<section id="data"><h2>Data Lab</h2><p>Releases your creature 1,000 times using your simulator sliders, so luck averages out.</p>
+<button id="analyse">Run the analysis</button><p id="stats" aria-live="polite"></p><canvas id="c3" width="600" height="300" aria-label="Histogram of reach"></canvas><br><canvas id="c4" width="600" height="300" aria-label="Average reach by share chance"></canvas></section>
+<section id="end"><h2>Change one rule</h2><p>If you change this, will your creature reach more people?</p>
+<select id="rule" aria-label="Rule to change"><option value="f">Double the friends</option><option value="s">Halve the share chance</option><option value="b">Do both</option></select><br>
+<button data-g="1">More</button><button data-g="0">About the same</button><button data-g="-1">Fewer</button><p id="endOut" aria-live="polite"></p></section>
+
+<section id="studio"><h2>Create Your Own</h2><p>Pick parts in the Birth Lab, then make a poster here.</p>
+<label>Caption <input type="text" id="cap" value="bro is cooking" maxlength="24"></label><label>Background <input type="color" id="bg" value="#ff5fb0"></label>
+<div id="poster"></div><button id="save">Save my poster</button></section>
+</main>
+<nav><button data-turn="-1">◀ back</button><button data-turn="1">next ▶</button></nav>
+<script>
+const $=id=>document.getElementById(id), rand=n=>Math.floor(Math.random()*n);
+const KINDS=['body','object','face'], still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let me={name:'Sir Wobbles',body:1,object:1,face:1,catch:50};
+
+const E=(x,y,rx,ry,f)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+const P=(d,f='none',w=4)=>`<path d="${d}" fill="${f}" stroke-width="${w}"/>`;
+const NAMES={body:['pigeon','frog','shrimp','goat','very long cat','tiny t-rex','grumpy shark','octopus','mushroom','cat','dog','bunny','elephant','piggy','fish','train','aeroplane','ship','bus','wardrobe','panda','penguin','snail','cactus','rocket','robot'],object:['pressure cooker','slipper','traffic cone','ceiling fan','kettle','banana','stolen crown','pizza slice','party balloon'],face:['smug','terrified','sleepy','too many teeth','one giant eye','furious','in love']};
+const ART={
+body:[
+ P('M75 175v18h-12M122 175v18h14')+E(100,130,55,52,'#b9b4e0')+P('M52 120q-35 25 5 45q30-5 25-35z','#8d86c4')+P('M150 140l42-12-8 32z','#8d86c4')+E(100,88,28,14,'#7be0c3'),
+ P('M55 160L22 190h35M145 160l33 30h-35')+E(100,135,65,48,'#8fe04a')+E(100,150,38,26,'#e8ffc0')+E(62,90,20,20,'#8fe04a')+E(138,90,20,20,'#8fe04a'),
+ P('M150 60C40 50 20 160 90 180c50 12 80-10 85-35l-35 8c-60 30-70-50 10-55z','#ff8f73')+P('M58 100l35 20M48 130h45M62 162l35-22M145 65q30-55 50-30M135 62q-5-50 30-55'),
+ P('M62 160v35M85 170v25M118 170v25M142 160v35')+E(102,135,58,42,'#fff')+P('M70 80q-50-50-20-60q0 30 40 45zM132 80q50-50 20-60q0 30-40 45z','#e8b04b')+E(100,108,38,40,'#fff')+P('M88 145l12 35l12-35','#ddd'),
+ P('M20 150q-15-60 10-75','none')+E(100,155,88,30,'#ffb14d')+P('M35 180v15M60 185v12M145 185v12M170 178v15')+E(100,115,45,40,'#ffb14d')+P('M62 95l4-40l28 22zM138 95l-4-40l-28 22z','#ffb14d')+P('M140 140v35M165 135v35M45 135v32'),
+ P('M130 150q50 20 65-30q-5 60-65 65z','#3fbf6f')+P('M75 175v20h-15M120 175v20h15')+E(100,140,42,45,'#3fbf6f')+E(100,95,55,42,'#3fbf6f')+P('M65 135l-20 12l5 8M135 135l20 12l-5 8')+P('M75 58l10-18l10 15l10-18l10 21','#ffd23f'),
+ P('M100 45q40-50 35 15z','#6c8cff')+P('M40 140L5 110l10 40l-10 35zM160 140l35-30l-10 40l10 35z','#6c8cff')+E(100,125,65,65,'#6c8cff')+E(100,155,40,30,'#fff'),
+ P('M55 130q-10 70-45 45M80 150q0 60-30 45M120 150q0 60 30 45M145 130q10 70 45 45','none',14)+E(100,105,55,60,'#d17bff'),
+ P('M70 110v70q30 22 60 0v-70z','#fff1d6')+P('M25 115q5-80 75-75t75 75q-75 25-150 0z','#ff4d4d')+E(65,80,12,9,'#fff')+E(135,75,15,11,'#fff'),
+ P('M70 170v22M130 170v22')+P('M150 160q50 0 30-60','none',12)+E(100,145,50,40,'#ffb347')+P('M55 80l5-45l35 30zM145 80l-5-45l-35 30z','#ffb347')+E(100,100,52,45,'#ffb347')+P('M60 115l-35-5M60 125l-32 8M140 115l35-5M140 125l32 8'),
+ P('M70 170v22M130 170v22')+E(100,145,52,42,'#c9925e')+E(100,100,50,46,'#e0ad7a')+E(48,105,18,38,'#8a5a3b')+E(152,105,18,38,'#8a5a3b')+E(100,122,12,8,'#24103f'),
+ P('M70 170v22M130 170v22')+E(75,50,15,45,'#fff')+E(125,50,15,45,'#fff')+E(75,52,6,30,'#ff9ec4')+E(125,52,6,30,'#ff9ec4')+E(100,148,45,40,'#fff')+E(100,108,48,42,'#fff'),
+ P('M70 170v22M130 170v22')+E(45,100,35,45,'#9fb6c9')+E(155,100,35,45,'#9fb6c9')+E(100,135,55,50,'#b8ccdc')+E(100,100,48,45,'#b8ccdc')+P('M100 120q-5 55 35 50','none',16),
+ P('M70 170v22M130 170v22')+E(100,130,65,55,'#ff9ec4')+P('M55 90l-5-35l35 18zM145 90l5-35l-35 18z','#ff9ec4')+E(100,135,24,17,'#ff77ac')+E(92,135,4,6,'#24103f')+E(108,135,4,6,'#24103f'),
+ P('M150 120l45-40v90l-45-40z','#ff8a1f')+E(95,125,70,55,'#35d0c0')+P('M80 72q25-35 50 0M85 178q20 25 40 0','#ff8a1f'),
+ P('M35 70h110v30h35v70H20V100h15z','#e8455a')+P('M150 100V65h18v35','#444')+E(55,175,18,18,'#444')+E(105,175,18,18,'#444')+E(155,175,18,18,'#444'),
+ P('M90 105L55 45h30l55 60zM90 140L55 195h30l55-55z','#8ab4ff')+E(100,122,85,32,'#e8eefc')+P('M25 112L8 75h22l30 32z','#ff5fb0'),
+ P('M100 100V30l55 55h-55','#fff')+P('M15 120h170l-30 55H45z','#a0522d')+P('M50 120V90h50v30','#ffd23f')+P('M5 185q25-18 50 0t50 0t50 0t45 0','none',6),
+ P('M20 70q0-15 20-15h120q20 0 20 15v100H20z','#ffd23f')+P('M32 68h38v28H32zM82 68h38v28H82zM132 68h36v28h-36z','#bfefff')+E(55,172,18,18,'#444')+E(145,172,18,18,'#444'),
+ P('M45 45h110v140H45z','#b5733c')+P('M100 45v140M45 45l10-15h90l10 15M58 185v12M142 185v12')+E(90,120,5,5,'#ffd23f')+E(110,120,5,5,'#ffd23f'),
+ P('M70 170v22M130 170v22')+E(100,145,52,45,'#fff')+E(55,65,20,20,'#333')+E(145,65,20,20,'#333')+E(100,105,55,48,'#fff')+E(78,105,18,22,'#333')+E(122,105,18,22,'#333'),
+ E(100,125,55,68,'#334')+E(100,140,36,48,'#fff')+P('M50 110L20 160l35-10zM150 110l30 50l-35-10z','#334')+P('M75 188h20l-10 10zM105 188h20l-10 10z','#ff8a1f'),
+ P('M15 185q10-30 50-20l20-80q30-15 40 20l-10 80z','#c8ff3d')+E(135,140,50,45,'#ff8a1f')+P('M135 140q20 0 10 18t-35 0t10-45t55 10'),
+ P('M65 180V75q35-45 70 0v105zM65 135H35V95h15v22h15M135 145h30V85h-15v42h-15','#4cbb5a')+P('M55 180h90l-12 20H67z','#c96b3b'),
+ P('M75 170q25 50 50 0','#ff8a1f')+P('M65 130l-35 50h40zM135 130l35 50h-40z','#e8455a')+P('M65 170V95q35-80 70 0v75z','#e8eefc'),
+ P('M75 175v20h-10M125 175v20h10M45 125l-25 35M155 125l25 35')+P('M45 70h110v110H45z','#aab4c8')+P('M100 70V45')+E(100,42,7,7,'#e33')],
+object:[
+ P('M68 30h64v38q-32 14-64 0z','#cfd6e6')+P('M60 30h80M132 40h40')+E(100,20,9,10,'#e33')+P('M92 8q-10-8 0-14M110 8q12-8 2-16'),
+ P('M45 55q10-35 80-30q40 8 30 30q-60 18-110 0z','#ff5fb0')+P('M80 29q25 5 30 33M140 28q-20 10-30 34'),
+ P('M100 -2l30 65H70z','#ff8a1f')+P('M86 30h28M78 48h44','none',9)+P('M55 65h90','none',10),
+ P('M100 45v28')+E(55,40,42,9,'#8ad')+E(145,40,42,9,'#8ad')+E(100,17,9,26,'#8ad')+E(100,42,14,12,'#ffd23f'),
+ P('M62 65q0-52 40-50t38 50z','#35d0c0')+P('M65 45l-30-25M80 20q22-35 45 0')+E(102,14,8,6,'#24103f'),
+ P('M45 30q45 60 120 10q-25 75-85 55q-30-15-35-65z','#ffe135')+P('M45 30l-6-14'),
+ P('M60 65l-8-50l28 25l20-38l20 38l28-25l-8 50z','#ffd23f')+E(100,50,8,8,'#e33'),
+ P('M40 40q60-35 120 0l-60 45z','#ffd23f')+E(80,40,9,8,'#e33')+E(118,42,9,8,'#e33'),
+ P('M100 45q-15 15 0 30')+E(100,20,26,28,'#35d0c0')],
+face:[
+ E(80,105,13,9,'#fff')+E(122,105,13,9,'#fff')+E(84,107,4,4,'#000')+E(126,107,4,4,'#000')+P('M66 98l30 4M108 102l30-4M80 132q30 14 45-10'),
+ E(78,100,19,21,'#fff')+E(124,100,19,21,'#fff')+E(80,102,4,4,'#000')+E(122,98,4,4,'#000')+E(101,138,11,16,'#5a0d35'),
+ P('M66 104q14 12 28 0M108 104q14 12 28 0M90 134h22')+P('M140 70h16l-16 16h16M165 48h12l-12 12h12','none',3),
+ E(80,96,10,10,'#fff')+E(122,94,14,14,'#fff')+E(80,96,3,3,'#000')+E(122,94,3,3,'#000')+P('M62 118q40 50 78 0z','#fff')+P('M62 128q38 8 76 0M76 118v22M90 118v28M104 118v28M118 118v26'),
+ E(100,100,34,34,'#fff')+E(106,104,15,15,'#3ac')+E(108,106,7,7,'#000')+P('M82 148q10-12 20 0t20 0'),
+ P('M62 85l32 15M138 85l-32 15')+E(80,108,8,8,'#e33')+E(120,108,8,8,'#e33')+P('M72 142q28-25 56 0'),
+ P('M80 118C40 90 65 70 80 92C95 70 120 90 80 118zM122 118C82 90 107 70 122 92C137 70 162 90 122 118z','#ff2e88')+P('M80 135q20 25 42 0z','#fff')]};
+function draw(c){
+  const label=KINDS.map(k=>NAMES[k][c[k]-1]).join(', ');
+  const paint=c.paint||{};
+  const layers=KINDS.map(k=>{let i=0; return `<g data-k="${k}">`+ART[k][c[k]-1].replace(/<(ellipse|path)[^>]*\/>/g,s=>{const col=paint[k+c[k]+':'+i++]; return col?s.replace(/fill="[^"]*"/,`fill="${col}"`):s})+'</g>'}).join('');
+  return `<svg class="creature" viewBox="-5 -20 210 225" role="img" aria-label="${label}" stroke="#24103f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${layers}</svg>`;
+}
+function card(c,title){
+  const d=document.createElement('div'); d.className='box'; d.innerHTML=draw(c);
+  const t=document.createElement('p'); t.textContent=`${title}: ${c.name}, catchiness ${c.catch}`; d.append(t); return d;
+}
+
+// Birth lab
+KINDS.forEach(k=>{
+  const d=document.createElement('details'); d.className='box'; d.name='parts';
+  d.innerHTML=`<summary>pick ${k==='object'?'an':'a'} ${k} ▾</summary><div class="row"></div>`;
+  ART[k].forEach((a,i)=>{
+    const t=document.createElement('button'); t.className='pick';
+    t.innerHTML=`<svg viewBox="${k==='object'?'0 -10 200 110':k==='face'?'40 55 120 110':'0 20 200 180'}" stroke="#24103f" stroke-width="4" aria-hidden="true">${a}</svg>${NAMES[k][i]}`;
+    t.onclick=()=>{me[k]=i+1; d.open=false; refresh()}; d.lastChild.append(t);
+  });
+  $('parts').append(d);
+});
+$('made').innerHTML=$('heroArt').innerHTML=draw(me);
+$('born').onclick=()=>{
+  me.name=$('name').value||'Nameless Blob'; me.catch=10+rand(91);
+  $('bornOut').textContent=`Catchiness rolled: ${me.catch}. You guessed ${$('guess').value}. In this model it’s a dice roll, because nobody can reliably predict a hit.`;
+};
+
+// Sliders
+function labels(){ $('gv').textContent=$('guess').value; $('pv').textContent=$('p').value+'%'; $('kv').textContent=$('k').value; $('bv').textContent=$('bet').value; $('mv').textContent=$('m').value+'%'; }
+document.querySelectorAll('input[type=range]').forEach(r=>r.oninput=labels); labels();
+
+// The model: random friendships, then spread round by round
+function spread(p,k,mut){
+  const N=60, friends=[...Array(N)].map(()=>new Set());
+  for(let e=0;e<N*k/2;){ const a=rand(N),b=rand(N); if(a!==b&&!friends[a].has(b)){friends[a].add(b);friends[b].add(a);e++} }
+  const got=Array(N), start=rand(N); got[start]={c:{...me},gen:0,from:null};
+  const rounds=[[start]];
+  for(let now=[start];now.length;){
+    const next=[];
+    for(const a of now) for(const b of friends[a]){
+      const s=got[a];
+      if(got[b]||Math.random()>p*s.c.catch/50) continue;
+      let c=s.c, gen=s.gen;
+      if(Math.random()<mut){
+        const part=KINDS[rand(3)];
+        c={...c,[part]:c[part]%ART[part].length+1,catch:Math.max(5,Math.min(100,c.catch+rand(46)-20))}; gen++;
+      }
+      got[b]={c,gen,from:a}; next.push(b);
+    }
+    if(next.length) rounds.push(next); now=next;
+  }
+  return {friends,got,rounds,reach:got.filter(Boolean).length};
+}
+
+// A spinning 3D ball of people. Infected people turn into the creature they caught.
+const spot=[...Array(60)].map((_,i)=>{const y=1-(i+.5)/30, r=Math.sqrt(1-y*y), a=i*2.4; return [r*Math.cos(a),y,r*Math.sin(a)]});
+const anim={}, cache={};
+const pic=c=>{const s=draw(c).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="420" height="450" '); return cache[s]||(cache[s]=Object.assign(new Image(),{src:'data:image/svg+xml,'+encodeURIComponent(s)}))};
+function show(id,world,done){
+  const x=$(id).getContext('2d'), start=performance.now(); cancelAnimationFrame(anim[id]);
+  let finished=false;
+  const frame=now=>{
+    const t=now-start, r=still?99:t/700, a=still?0:t/3000;
+    const pts=spot.map(([px,py,pz])=>{const X=px*Math.cos(a)+pz*Math.sin(a), Z=pz*Math.cos(a)-px*Math.sin(a), s=1+Z*.35; return [300+X*200*s,200+py*150*s,s,Z]});
+    const when=i=>world.rounds.findIndex(q=>q.includes(i)), seen=i=>world.got[i]&&when(i)<=r;
+    x.clearRect(0,0,600,400);
+    world.got.forEach((g,i)=>{ if(!g||g.from===null) return; const q=Math.min(1,r-when(i)+1); if(q<=0) return;
+      const [ax,ay]=pts[g.from],[bx,by]=pts[i]; x.strokeStyle='#8b3dff'; x.lineWidth=3; x.beginPath(); x.moveTo(ax,ay); x.lineTo(ax+(bx-ax)*q,ay+(by-ay)*q); x.stroke(); });
+    pts.map((p,i)=>[p,i]).sort((a,b)=>a[0][3]-b[0][3]).forEach(([[px,py,s],i])=>{
+      if(seen(i)){const w=46*s; x.drawImage(pic(world.got[i].c),px-w/2,py-w/2,w,w*1.07)}
+      else {x.beginPath(); x.arc(px,py,6*s,0,7); x.fillStyle='#b9a0ff'; x.fill()}
+    });
+    if(!finished&&r>=world.rounds.length){finished=true; done()}
+    if(!still||t<600) anim[id]=requestAnimationFrame(frame);
+  };
+  anim[id]=requestAnimationFrame(frame);
+}
+const rules=()=>[$('p').value/100, +$('k').value];
+
+// Independent cascade model + Monte Carlo sampling
+$('analyse').onclick=()=>{
+  const [p,k]=rules(), N=1000, r=[...Array(N)].map(()=>spread(p,k,0).reach).sort((a,b)=>a-b);
+  const mean=r.reduce((a,b)=>a+b)/N, sd=Math.sqrt(r.reduce((a,b)=>a+(b-mean)**2,0)/(N-1)), median=(r[499]+r[500])/2;
+  $('stats').textContent=`Average reach ${mean.toFixed(1)} of 60 (95% confidence: ±${(1.96*sd/Math.sqrt(N)).toFixed(1)}). Median ${median}. Reached over half the network in ${(r.filter(v=>v>30).length/10).toFixed(1)}% of runs.`;
+  const bins=[0,0,0,0,0,0]; r.forEach(v=>bins[Math.floor((v-1)/10)]++);
+  plot('c3','How often each reach happened',bins.map(v=>v/N*100),['1-10','11-20','21-30','31-40','41-50','51-60'],100,'%');
+  const xs=[0,10,20,30,40,50,60], ys=xs.map(s=>{let t=0; for(let i=0;i<300;i++) t+=spread(s/100,k,0).reach; return t/300});
+  plot('c4','Average reach at each share chance',ys,xs.map(s=>s+'%'),60,'');
+};
+function plot(id,title,vals,names,max,unit){
+  const x=$(id).getContext('2d'), w=560/vals.length;
+  x.clearRect(0,0,600,300); x.font='18px sans-serif'; x.textAlign='center'; x.fillStyle='#24103f'; x.fillText(title,300,22);
+  vals.forEach((v,i)=>{const t=v/max*220, px=20+i*w;
+    x.fillStyle='#8b3dff'; x.fillRect(px+8,260-t,w-16,t);
+    x.fillStyle='#24103f'; x.fillText(Math.round(v)+unit,px+w/2,252-t); x.fillText(names[i],px+w/2,285)});
+}
+$('go').onclick=()=>{
+  const w=spread(...rules(),0); $('simOut').textContent='Spreading...';
+  show('c1',w,()=>$('simOut').textContent=`Reached ${w.reach} of 60 in ${w.rounds.length-1} rounds. You guessed ${$('bet').value}. Run it again: same rules, different luck.`);
+};
+
+$('mutate').onclick=()=>{
+  const w=spread(...rules(),$('m').value/100); $('mutOut').textContent='Mutating...';
+  show('c2',w,()=>{
+    // follow the most-changed copy back to the original
+    let i=w.got.reduce((best,g,j)=>g&&g.gen>w.got[best].gen?j:best, w.rounds[0][0]);
+    const line=[];
+    for(;i!==null;i=w.got[i].from){ const g=w.got[i]; if(!line.length||line[0].gen!==g.gen) line.unshift(g); else line[0]=g; }
+    $('mutOut').textContent=`Reached ${w.reach}. The weirdest copy changed ${line.length-1} times.`;
+    $('tree').replaceChildren(...line.map(g=>card(g.c,g.gen?'Mutation '+g.gen:'Original')));
+  });
+};
+
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{
+  const [p,k]=rules(), r=$('rule').value;
+  const p2=r==='f'?p:p/2, k2=r==='s'?k:k*2;
+  const avg=(p,k)=>{let t=0; for(let i=0;i<300;i++) t+=spread(p,k,0).reach; return t/300};
+  const before=avg(p,k), after=avg(p2,k2), d=after-before, truth=d>5?1:d<-5?-1:0;
+  $('endOut').textContent=`${+b.dataset.g===truth?'Called it!':'Plot twist.'} Average over 300 runs: ${before.toFixed(1)} people before, ${after.toFixed(1)} after.`;
+});
+function poster(){
+  $('poster').innerHTML=draw(me);
+  const s=$('poster').firstChild; s.setAttribute('xmlns','http://www.w3.org/2000/svg'); s.setAttribute('viewBox','-30 -40 260 290');
+  s.style.width='340px';
+  s.insertAdjacentHTML('afterbegin',`<rect x="-30" y="-40" width="260" height="290" fill="${$('bg').value}"/>`);
+  const t=document.createElementNS(s.namespaceURI,'text');
+  for(const [k,v] of Object.entries({x:100,y:235,'text-anchor':'middle','font-size':22,'font-family':'cursive',fill:'#24103f',stroke:'none'})) t.setAttribute(k,v);
+  t.textContent=$('cap').value; s.append(t);
+}
+function refresh(){ $('made').innerHTML=$('heroArt').innerHTML=draw(me); poster(); window.show3d&&show3d(); }
+const roll=()=>KINDS.forEach(k=>me[k]=1+rand(ART[k].length));
+$('random').onclick=()=>{
+  let n=still?1:12; $('random').disabled=true;
+  const tick=setInterval(()=>{
+    roll(); refresh();
+    if(--n) return;
+    clearInterval(tick); $('random').disabled=false;
+    me.name=$('name').value=['Sir','Lil','Professor','Aunty','Captain'][rand(5)]+' '+['Wobbles','Bonk','Noodle','Skrunkle','Pickle'][rand(5)];
+    if(!still) for(let i=0;i<8;i++){
+      const f=document.createElement('div'); f.className='fly';
+      f.innerHTML=draw(Object.fromEntries(KINDS.map(k=>[k,1+rand(ART[k].length)]))); document.body.append(f);
+      f.animate([{transform:'translate(-50%,-50%) scale(.1)'},{transform:`translate(${Math.cos(i*.8)*40}vw,${Math.sin(i*.8)*35}vh) rotateY(720deg) rotate(30deg)`,opacity:0}],{duration:1400,easing:'ease-out'}).onfinish=()=>f.remove();
+    }
+  },90);
+};
+let colour='#ff2e88';
+['#ff2e88','#c8ff3d','#ff8a1f','#8b3dff','#35d0c0','#ffe135','#ffffff','#24103f'].forEach(c=>{
+  const s=document.createElement('button'); s.className='swatch'; s.style.background=c; s.setAttribute('aria-label','paint '+c);
+  s.onclick=()=>colour=c; $('palette').append(s);
+});
+$('made').onclick=e=>{
+  const g=e.target.closest('g[data-k]'); if(!g) return;
+  const k=g.dataset.k, i=[...g.children].indexOf(e.target);
+  me.paint={...me.paint,[k+me[k]+':'+i]:colour}; refresh();
+};
+// 3D: spinning ring, tilt on touch or mouse, page flips
+const pages=[...document.querySelectorAll('section')];
+let page=0;
+const watch=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; page=pages.indexOf(e.target);
+  if(!still) e.target.animate([{transform:'perspective(900px) rotateY(-25deg) translateX(60px)'},{transform:'none'}],{duration:700,easing:'ease-out'});
+}),{threshold:.5});
+pages.forEach(p=>watch.observe(p));
+document.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>pages[Math.max(0,Math.min(pages.length-1,page+ +b.dataset.turn))].scrollIntoView({behavior:still?'auto':'smooth',inline:'start',block:'nearest'}));
+if(!still) addEventListener('pointermove',e=>{
+  const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+  ['made','heroArt','poster'].forEach(id=>$(id).style.transform=`perspective(600px) rotateY(${x*35}deg) rotateX(${-y*25}deg)`);
+});
+$('cap').oninput=$('bg').oninput=poster;
+$('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([$('poster').innerHTML],{type:'image/svg+xml'}));
+  a.download='my-brainrot.svg'; a.click();
+};
+poster();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+if(!window.THREE){ $('three').hidden=true; $('three').nextElementSibling.hidden=true; }
+if(window.THREE){
+  $('heroArt').hidden=true;
+  const box=$('three'), W=Math.min(innerWidth-32,600), scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(45,W/300,.1,100), gl=new THREE.WebGLRenderer({alpha:true,antialias:true});
+  cam.position.z=7; gl.setSize(W,300); gl.setPixelRatio(Math.min(devicePixelRatio,2)); box.append(gl.domElement);
+  const cv=document.createElement('canvas'); cv.width=cv.height=512; const tex=new THREE.CanvasTexture(cv), hero=new THREE.Group(), plane=new THREE.PlaneGeometry(4.4,4.4);
+  for(let i=0;i<16;i++){ const m=new THREE.Mesh(plane,new THREE.MeshBasicMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide,color:i===0||i===15?0xffffff:0x777777})); m.position.z=(i-7.5)*.03; hero.add(m); }
+  scene.add(hero);
+  window.show3d=()=>{const im=pic(me), go=()=>{const x=cv.getContext('2d'); x.clearRect(0,0,512,512); x.drawImage(im,18,0,476,510); tex.needsUpdate=true; gl.render(scene,cam)}; im.complete?go():im.addEventListener('load',go,{once:true})};
+  const toys=[0xc8ff3d,0xff8a1f,0xff5fb0,0x35d0c0,0xffd23f].flatMap((c,i)=>[0,1].map(j=>{
+    const g=[new THREE.TorusGeometry(.3,.13,12,24),new THREE.IcosahedronGeometry(.35),new THREE.ConeGeometry(.3,.6,16),new THREE.BoxGeometry(.45,.45,.45),new THREE.SphereGeometry(.3,20,16)][i];
+    const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({color:c})); scene.add(m); m.userData=i*1.26+j*3.14; return m }));
+  const sun=new THREE.DirectionalLight(0xffffff,1); sun.position.set(2,3,4); scene.add(sun,new THREE.AmbientLight(0xffffff,.45));
+  let spin=0, drag=null;
+  box.onpointerdown=e=>{drag=e.clientX; box.setPointerCapture(e.pointerId)}; box.onpointerup=box.onpointercancel=()=>drag=null;
+  box.onpointermove=e=>{ if(drag!==null){spin+=(e.clientX-drag)*.02; drag=e.clientX; if(still) frame(0)} };
+  function frame(t){
+    hero.rotation.y=spin+(still?.3:Math.sin(t/900)*.6); hero.position.y=still?0:Math.sin(t/500)*.15;
+    toys.forEach((m,i)=>{const a=m.userData+(still?0:t/2500); m.position.set(Math.cos(a)*4,Math.sin(a*2+i)*1.6,Math.sin(a)*2); if(!still){m.rotation.x=t/700+i; m.rotation.y=t/900}});
+    gl.render(scene,cam);
+  }
+  show3d(); if(still) frame(0); else gl.setAnimationLoop(frame);
+}
+</script></body></html>
